@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Grooming Co. | Salon & Barber Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        .font-luxury { font-family: 'Cinzel', serif; }
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-[#121212] text-gray-200 min-h-screen flex flex-col" x-data="salonApp()" x-init="initData()">
+
+    <header class="bg-[#1a1a1a]/95 backdrop-blur-md border-b border-amber-900/30 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                
+                <div class="flex items-center space-x-3 cursor-pointer" @click="currentTab = 'home'">
+                    <div class="border border-amber-500 text-amber-500 p-2.5 rounded-sm tracking-widest text-center">
+                        <i class="fa-solid fa-scissors text-xl block mb-0.5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl tracking-[0.2em] uppercase font-luxury font-bold text-white block">The Grand</span>
+                        <span class="text-xs uppercase tracking-[0.4em] text-amber-500 font-semibold -mt-1 block">Grooming Co.</span>
+                    </div>
+                </div>
+
+                <nav class="hidden lg:flex space-x-1">
+                    <template x-for="tab in tabs">
+                        <button 
+                            @click="currentTab = tab.id" 
+                            :class="currentTab === tab.id ? 'text-amber-500 border-amber-500' : 'text-gray-400 hover:text-white border-transparent'"
+                            class="px-3 py-2 text-xs uppercase tracking-widest font-medium transition-all duration-300 border-b-2"
+                            x-text="tab.name">
+                        </button>
+                    </template>
+                    <button @click="currentTab = 'admin'" :class="currentTab === 'admin' ? 'text-red-400 border-red-500' : 'text-gray-500 hover:text-red-400 border-transparent'" class="px-3 py-2 text-xs uppercase tracking-widest font-bold transition-all duration-300 border-b-2">
+                        <i class="fa-solid fa-gauge mr-1"></i> Admin
+                    </button>
+                </nav>
+
+                <div class="hidden lg:block">
+                    <button @click="currentTab = 'book'" class="border border-amber-500 hover:bg-amber-500 hover:text-[#121212] text-amber-500 font-semibold px-6 py-3 tracking-widest text-xs uppercase transition-all duration-300">
+                        Book Appointment
+                    </button>
+                </div>
+
+                <div class="lg:hidden">
+                    <button @click="mobileMenu = !mobileMenu" class="text-amber-500 hover:text-amber-400 focus:outline-none text-2xl">
+                        <i :class="mobileMenu ? 'fa-solid fa-xmark' : 'fa-solid fa-bars-staggered'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition class="lg:hidden bg-[#1a1a1a] border-b border-amber-900/30 px-4 pt-2 pb-6 space-y-1">
+            <template x-for="tab in tabs">
+                <button @click="currentTab = tab.id; mobileMenu = false" 
+                   class="block w-full text-left px-4 py-3 text-xs uppercase tracking-widest font-medium text-gray-300 hover:bg-amber-900/20 hover:text-amber-500 transition-all"
+                   x-text="tab.name"></button>
+            </template>
+            <button @click="currentTab = 'admin'; mobileMenu = false" class="block w-full text-left px-4 py-3 text-xs uppercase tracking-widest font-bold text-red-400 hover:bg-red-950/20">
+                <i class="fa-solid fa-gauge mr-1"></i> Admin Dashboard
+            </button>
+            <div class="pt-4 px-4">
+                <button @click="currentTab = 'book'; mobileMenu = false" class="w-full bg-amber-500 text-[#121212] text-center py-3 text-xs uppercase tracking-widest font-bold">
+                    Book Appointment
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <div x-show="currentTab === 'home'" x-transition class="space-y-20">
+            <div class="grid lg:grid-cols-12 gap-12 items-center pt-4">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-flex items-center text-xs uppercase tracking-[0.3em] font-semibold text-amber-500">
+                         Luxury Barbering & Hair Design
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-luxury font-bold text-white leading-tight uppercase tracking-wide">
+                        Crafting Confidence <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Through Precision</span>
+                    </h1>
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-xl">
+                        Welcome to The Grand Grooming Co., where classic old-world barbering traditions blend with contemporary sharp styling concepts. Our expert master stylists are committed to giving you an exceptional modern aesthetic experience.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <button @click="currentTab = 'book'" class="bg-amber-500 hover:bg-amber-600 text-[#121212] font-bold px-8 py-4 tracking-widest text-xs uppercase transition shadow-lg shadow-amber-500/10">
+                            Quick Booking Access
+                        </button>
+                        <button @click="currentTab = 'services'" class="border border-gray-700 hover:border-amber-500 text-white font-medium px-8 py-4 tracking-widest text-xs uppercase transition">
+                            Explore Menu
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="h-80 bg-gradient-to-b from-amber-900/20 to-zinc-900 border border-amber-900/20 rounded-sm p-6 flex flex-col justify-end">
+                        <i class="fa-solid fa-chair text-amber-500/20 text-5xl mb-4"></i>
+                        <h3 class="font-luxury uppercase text-white tracking-wider text-base">The Lounge</h3>
+                        <p class="text-xs text-gray-500 mt-1">Premium leather seats, complimentary premium refreshments.</p>
+                    </div>
+                    <div class="h-80 bg-gradient-to-b from-zinc-800/40 to-zinc-900 border border-amber-900/20 rounded-sm p-6 flex flex-col justify-end mt-8">
+                        <i class="fa-solid fa-hot-tub-person text-amber-500/20 text-5xl mb-4"></i>
+                        <h3 class="font-luxury uppercase text-white tracking-wider text-base">Therapeutics</h3>
+                        <p class="text-xs text-gray-500 mt-1">Hot towel shaves and facial massage treatment processes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-luxury text-white tracking-widest uppercase">Signature Treatments</h2>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Our customer-favorite services.</p>
+                    </div>
+                    <button @click="currentTab = 'services'" class="text-xs uppercase font-semibold tracking-widest text-amber-500 hover:text-amber-400 flex items-center space-x-1 mt-2 sm:mt-0">
+                        <span>View complete service card</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <template x-for="service in services.slice(0, 3)">
+                        <div class="bg-[#1a1a1a] border border-zinc-800/80 p-6 rounded-sm relative group hover:border-amber-500/30 transition-all">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-luxury uppercase tracking-wider text-white text-lg group-hover:text-amber-500 transition-colors" x-text="service.name"></h3>
+                                <span class="text-amber-500 font-luxury font-bold" x-text="'$' + service.price"></span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2" x-text="service.desc"></p>
+                            <div class="mt-6 flex items-center text-[11px] font-bold text-gray-500 uppercase tracking-widest">
+                                <i class="fa-regular fa-clock mr-1.5"></i><span x-text="service.duration"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'services'" x-transition class="space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <h1 class="text-3xl font-luxury font-bold text-white tracking-widest uppercase">The Grooming Menu</h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Premium services tailored to your personal aesthetic look.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 pt-4">
+                <div class="space-y-6">
+                    <h3 class="text-sm font-luxury text-amber-500 tracking-[0.3em] uppercase border-b border-amber-900/30 pb-2 flex items-center">
+                        <i class="fa-solid fa-scissors mr-2 text-xs"></i> Haircuts & Styling
+                    </h3>
+                    <div class="divide-y divide-zinc-800/60">
+                        <template x-for="service in services.filter(s => s.cat === 'hair')">
+                            <div class="py-4 flex justify-between items-start group">
+                                <div class="space-y-1 pr-4">
+                                    <h4 class="font-luxury uppercase text-white tracking-wide text-sm group-hover:text-amber-500 transition" x-text="service.name"></h4>
+                                    <p class="text-xs text-gray-500" x-text="service.desc"></p>
+                                    <span class="inline-block text-[10px] uppercase font-semibold text-gray-600"><i class="fa-regular fa-clock mr-1"></i> <span x-text="service.duration"></span></span>
+                                </div>
+                                <span class="font-luxury font-bold text-amber-500 text-sm pt-0.5" x-text="'$' + service.price"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-sm font-luxury text-amber-500 tracking-[0.3em] uppercase border-b border-amber-900/30 pb-2 flex items-center">
+                        <i class="fa-solid fa-hot-tub-person mr-2 text-xs"></i> Shaves & Aesthetics
+                    </h3>
+                    <div class="divide-y divide-zinc-800/60">
+                        <template x-for="service in services.filter(s => s.cat === 'shave')">
+                            <div class="py-4 flex justify-between items-start group">
+                                <div class="space-y-1 pr-4">
+                                    <h4 class="font-luxury uppercase text-white tracking-wide text-sm group-hover:text-amber-500 transition" x-text="service.name"></h4>
+                                    <p class="text-xs text-gray-500" x-text="service.desc"></p>
+                                    <span class="inline-block text-[10px] uppercase font-semibold text-gray-600"><i class="fa-regular fa-clock mr-1"></i> <span x-text="service.duration"></span></span>
+                                </div>
+                                <span class="font-luxury font-bold text-amber-500 text-sm pt-0.5" x-text="'$' + service.price"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'book'" x-transition class="max-w-2xl mx-auto space-y-6">
+            <div class="text-center space-y-2">
+                <h1 class="text-3xl font-luxury font-bold text-white tracking-widest uppercase">Reserve a Time</h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Select your desired style treatment below.</p>
+            </div>
+
+            <form @submit.prevent="submitAppointment()" class="bg-[#1a1a1a] border border-zinc-800 rounded-sm p-6 lg:p-8 space-y-6 shadow-xl">
+                <div class="space-y-2">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-amber-500">1. Choose Service</label>
+                    <select x-model="bookingForm.service" required class="w-full bg-[#121212] border border-zinc-800 rounded-sm px-4 py-3.5 text-xs tracking-wide text-white focus:outline-none focus:border-amber-500">
+                        <option value="">-- Click to view services menu options --</option>
+                        <template x-for="service in services">
+                            <option :value="service.name" x-text="service.name + ' ($' + service.price + ')'"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-amber-500">2. Target Date</label>
+                        <input type="date" x-model="bookingForm.date" required class="w-full bg-[#121212] border border-zinc-800 rounded-sm px-4 py-3 text-xs tracking-wide text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-amber-500">3. Preferred Session Time Slot</label>
+                        <select x-model="bookingForm.time" required class="w-full bg-[#121212] border border-zinc-800 rounded-sm px-4 py-3.5 text-xs tracking-wide text-white focus:outline-none focus:border-amber-500">
+                            <option value="">-- Choose Slot --</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-2 border-t border-zinc-800">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-amber-500 block">4. Client Identity Particulars</label>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input type="text" x-model="bookingForm.name" required placeholder="Your Full Name" class="w-full bg-[#121212] border border-zinc-800 rounded-sm px-4 py-3 text-xs tracking-wide text-white placeholder-gray-600 focus:outline-none focus:border-amber-500">
+                        <input type="tel" x-model="bookingForm.phone" required placeholder="Phone / WhatsApp Number" class="w-full bg-[#121212] border border-zinc-800 rounded-sm px-4 py-3 text-xs tracking-wide text-white placeholder-gray-600 focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-[#121212] font-bold py-4 text-xs uppercase tracking-[0.2em] transition-all">
+                    Transmit Reservation Request
+                </button>
+            </form>
+        </div>
+
+        <div x-show="currentTab === 'gallery'" x-transition class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-800 pb-4">
+                <div>
+                    <h1 class="text-3xl font-luxury font-bold text-white tracking-widest uppercase">The Lookbook</h1>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Take a virtual tour of our portfolios and lounge environment.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 text-xs tracking-widest uppercase font-semibold">
+                    <button @click="galleryFilter = 'hairstyles'" :class="galleryFilter === 'hairstyles' ? 'bg-amber-500 text-[#121212]' : 'bg-zinc-800 text-gray-400 hover:text-white'" class="px-4 py-2 transition rounded-sm">Hairstyles</button>
+                    <button @click="galleryFilter = 'before-after'" :class="galleryFilter === 'before-after' ? 'bg-amber-500 text-[#121212]' : 'bg-zinc-800 text-gray-400 hover:text-white'" class="px-4 py-2 transition rounded-sm">Transformations</button>
+                    <button @click="galleryFilter = 'environment'" :class="galleryFilter === 'environment' ? 'bg-amber-500 text-[#121212]' : 'bg-zinc-800 text-gray-400 hover:text-white'" class="px-4 py-2 transition rounded-sm">Salon Space</button>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <template x-for="item in filteredGalleryItems()">
+                    <div class="bg-[#1a1a1a] border border-zinc-800 rounded-sm overflow-hidden group relative">
+                        <div class="h-64 bg-gradient-to-tr from-zinc-900 to-zinc-800 flex items-center justify-center relative overflow-hidden">
+                            <i :class="item.icon" class="text-zinc-700 text-5xl group-hover:scale-110 group-hover:text-amber-500/30 transition-all duration-500"></i>
+                            <span class="absolute bottom-3 left-3 bg-[#121212]/80 backdrop-blur-sm border border-zinc-800 px-2.5 py-1 text-[9px] font-bold tracking-widest uppercase text-amber-400" x-text="item.tag"></span>
+                        </div>
+                        <div class="p-4 border-t border-zinc-800/60">
+                            <h4 class="font-luxury uppercase text-white tracking-wider text-sm" x-text="item.title"></h4>
+                            <p class="text-xs text-gray-500 mt-1" x-text="item.desc"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'offers'" x-transition class="space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <h1 class="text-3xl font-luxury font-bold text-white tracking-widest uppercase">Bundles & Perks</h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Unlock tailored seasonal configurations and bundled deals.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 pt-4">
+                <div class="bg-[#1a1a1a] border-t-4 border-t-amber-500 border-x border-b border-zinc-800 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] uppercase tracking-widest font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20 px-2 py-0.5">Combo Deal</span>
+                        <h3 class="text-xl font-luxury font-bold tracking-wider text-white">The Royal Treatment</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Combine our classic haircut profile, premium beard grooming, and dynamic hot-towel refresh treatment safely.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline space-x-2 mb-4">
+                            <span class="text-2xl font-luxury font-bold text-white">$65</span>
+                            <span class="text-xs text-gray-500 line-through">$80 VALUE</span>
+                        </div>
+                        <button @click="currentTab = 'book'; bookingForm.service = 'Executive Haircut'" class="w-full bg-zinc-800 hover:bg-amber-500 hover:text-[#121212] transition-all text-xs font-bold uppercase py-3 tracking-wider text-amber-400">Claim This Package</button>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border-t-4 border-t-amber-500 border-x border-b border-zinc-800 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] uppercase tracking-widest font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20 px-2 py-0.5">Discounts Perks</span>
+                        <h3 class="text-xl font-luxury font-bold tracking-wider text-white">Midweek Grooming</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Book any full-time dynamic service block scheduled between Tuesday and Thursday afternoons to enjoy immediate baseline discounts.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline space-x-2 mb-4">
+                            <span class="text-2xl font-luxury font-bold text-white">15% OFF</span>
+                            <span class="text-xs text-amber-500 tracking-wide font-medium font-luxury">ANY STANDARD SERVICE</span>
+                        </div>
+                        <button @click="currentTab = 'book'" class="w-full bg-zinc-800 hover:bg-amber-500 hover:text-[#121212] transition-all text-xs font-bold uppercase py-3 tracking-wider text-amber-400">Book Midweek Slot</button>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border-t-4 border-t-amber-500 border-x border-b border-zinc-800 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] uppercase tracking-widest font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20 px-2 py-0.5">Seasonal Offer</span>
+                        <h3 class="text-xl font-luxury font-bold tracking-wider text-white">The Gentleman Executive</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">A pristine deluxe premium pairing of razor line trims, structural styling configurations, and Charcoal face mask options.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline space-x-2 mb-4">
+                            <span class="text-2xl font-luxury font-bold text-white">$90</span>
+                            <span class="text-xs text-gray-500 line-through">$115 VALUE</span>
+                        </div>
+                        <button @click="currentTab = 'book'" class="w-full bg-zinc-800 hover:bg-amber-500 hover:text-[#121212] transition-all text-xs font-bold uppercase py-3 tracking-wider text-amber-400">Claim This Package</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'about'" x-transition class="max-w-3xl mx-auto space-y-12">
+            <div class="text-center space-y-2">
+                <h1 class="text-4xl font-luxury font-bold text-white tracking-widest uppercase">Legacy & Heritage</h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Our journey, experience, and commitment to precision.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-12 gap-8 items-center bg-[#1a1a1a] border border-zinc-800 p-6 lg:p-8 rounded-sm">
+                <div class="md:col-span-4 text-center border-b md:border-b-0 md:border-r border-zinc-800 pb-6 md:pb-0 md:pr-6">
+                    <span class="font-luxury text-6xl font-bold text-amber-500 block">12+</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mt-2 block">Years Styling Elite Profiles</span>
+                </div>
+                <div class="md:col-span-8 space-y-4">
+                    <h3 class="text-lg font-luxury text-white uppercase tracking-wider">The Salon Story</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Established originally out of a true passion for classic premium geometric alignment and traditional hot steel razor shaving techniques, The Grand Grooming Co. started small and has blossomed into a landmark location for high-fidelity style profiles. 
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'contact'" x-transition class="space-y-10">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <h1 class="text-3xl font-luxury font-bold text-white tracking-widest uppercase">Visit the Sanctuary</h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Walk-ins are welcomed, but bookings always take scheduling priority.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 rounded-sm text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center text-amber-500 mx-auto text-lg"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div>
+                        <h4 class="font-luxury uppercase text-white tracking-wider text-sm">Our Location</h4>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">742 Luxury Boulevard, Core Plaza Avenue<br>Downtown District</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 rounded-sm text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center text-amber-500 mx-auto text-lg"><i class="fa-solid fa-phone-volume"></i></div>
+                    <div>
+                        <h4 class="font-luxury uppercase text-white tracking-wider text-sm">Phone / WhatsApp</h4>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">Lounge Line: <strong>+1 (555) 892-3456</strong><br>WhatsApp: <strong>+1 (555) 892-3457</strong></p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 rounded-sm text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center text-amber-500 mx-auto text-lg"><i class="fa-regular fa-calendar-check"></i></div>
+                    <div>
+                        <h4 class="font-luxury uppercase text-white tracking-wider text-sm">Opening Hours</h4>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">Mon - Fri: <strong>09:00 AM – 08:00 PM</strong><br>Sat - Sun: <strong>10:00 AM – 06:00 PM</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="currentTab === 'admin'" x-transition class="space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-zinc-800 pb-4 gap-4">
+                <div>
+                    <h1 class="text-3xl font-luxury font-bold text-red-400 tracking-widest uppercase">Admin Management Console</h1>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Real-time scheduling management synced with `localStorage`</p>
+                </div>
+                <button @click="clearAllData()" class="bg-red-950/40 text-red-400 border border-red-900/50 hover:bg-red-900 hover:text-white px-4 py-2 text-xs uppercase tracking-wider font-semibold transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Wipe All Records
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase font-bold tracking-wider text-gray-500">Total Bookings</span>
+                        <h3 class="text-3xl font-luxury text-white mt-1" x-text="appointments.length"></h3>
+                    </div>
+                    <div class="text-2xl text-blue-500 bg-blue-500/10 p-3"><i class="fa-regular fa-folder-open"></i></div>
+                </div>
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase font-bold tracking-wider text-gray-500">Pending Reviews</span>
+                        <h3 class="text-3xl font-luxury text-amber-500 mt-1" x-text="appointments.filter(a => a.status === 'Pending').length"></h3>
+                    </div>
+                    <div class="text-2xl text-amber-500 bg-amber-500/10 p-3"><i class="fa-solid fa-spinner"></i></div>
+                </div>
+                <div class="bg-[#1a1a1a] border border-zinc-800 p-6 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase font-bold tracking-wider text-gray-500">Est. Revenue</span>
+                        <h3 class="text-3xl font-luxury text-emerald-500 mt-1" x-text="'$' + calculateRevenue()"></h3>
+                    </div>
+                    <div class="text-2xl text-emerald-500 bg-emerald-500/10 p-3"><i class="fa-solid fa-wallet"></i></div>
+                </div>
+            </div>
+
+            <div class="bg-[#1a1a1a] border border-zinc-800 overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-zinc-900 border-b border-zinc-800 text-gray-400 uppercase tracking-wider font-semibold">
+                            <th class="p-4">Customer</th>
+                            <th class="p-4">Requested Service</th>
+                            <th class="p-4">Date / Time</th>
+                            <th class="p-4">Phone Contact</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-800/50">
+                        <template x-for="item in appointments" :key="item.id">
+                            <tr class="hover:bg-zinc-900/40 transition">
+                                <td class="p-4 font-semibold text-white" x-text="item.name"></td>
+                                <td class="p-4 text-amber-500 font-medium" x-text="item.service"></td>
+                                <td class="p-4 text-gray-300">
+                                    <div x-text="item.date"></div>
+                                    <div class="text-[10px] text-gray-500 mt-0.5" x-text="item.time"></div>
+                                </td>
+                                <td class="p-4 text-gray-400" x-text="item.phone"></td>
+                                <td class="p-4">
+                                    <select @change="updateStatus(item.id, $event.target.value)" :class="{
+                                        'text-amber-400 bg-amber-500/10 border-amber-900/50': item.status === 'Pending',
+                                        'text-blue-400 bg-blue-500/10 border-blue-900/50': item.status === 'Confirmed',
+                                        'text-emerald-400 bg-emerald-500/10 border-emerald-900/50': item.status === 'Completed'
+                                    }" class="border px-2.5 py-1 text-[11px] font-bold rounded focus:outline-none uppercase tracking-wide">
+                                        <option value="Pending" :selected="item.status === 'Pending'">Pending</option>
+                                        <option value="Confirmed" :selected="item.status === 'Confirmed'">Confirmed</option>
+                                        <option value="Completed" :selected="item.status === 'Completed'">Completed</option>
+                                    </select>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button @click="deleteAppointment(item.id)" class="text-zinc-600 hover:text-red-400 px-2 py-1 text-sm transition">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                        <template x-if="appointments.length === 0">
+                            <tr>
+                                <td colspan="6" class="p-12 text-center text-gray-600">
+                                    <i class="fa-regular fa-calendar-minus text-3xl block mb-2"></i>
+                                    <span class="uppercase tracking-widest text-xs font-bold">No active appointments logged inside LocalStorage pipeline</span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger
+    intent="WELCOME"
+    chat-title="Salon-AI-Manager"
+    agent-id="7ac37fa2-e525-461d-86c5-8a7eb7b21553"
+    language-code="en"
+    ></df-messenger>
+    <footer class="bg-[#101010] border-t border-zinc-900 py-8 text-center text-xs tracking-widest uppercase text-gray-600 mt-16">
+        <p class="font-luxury text-gray-400 mb-1 tracking-[0.2em]">&copy; 2026 The Grand Grooming Co.</p>
+        <p class="text-[10px] text-zinc-600">Designed exclusively for presentation evaluation pipelines - Hackathon 102</p>
+    </footer>
+
+    <script>
+        function salonApp() {
+            return {
+                currentTab: 'home',
+                mobileMenu: false,
+                galleryFilter: 'hairstyles',
+                bookingForm: { service: '', date: '', time: '', name: '', phone: '' },
+                appointments: [],
+                
+                tabs: [
+                    { id: 'home', name: 'Home' },
+                    { id: 'services', name: 'Services' },
+                    { id: 'book', name: 'Book Appointment' },
+                    { id: 'gallery', name: 'Gallery' },
+                    { id: 'offers', name: 'Offers / Packages' },
+                    { id: 'about', name: 'About' },
+                    { id: 'contact', name: 'Contact' }
+                ],
+                
+                services: [
+                    { name: 'Executive Haircut', cat: 'hair', price: '35', duration: '45 Mins', desc: 'Custom texturing, precise taper blend, and razor alignment wash finish.' },
+                    { name: 'Classic Buzz Trim', cat: 'hair', price: '22', duration: '20 Mins', desc: 'Uniform clipper blade scaling with sharp industrial edge line updates.' },
+                    { name: 'Signature Beard Sculpting', cat: 'shave', price: '25', duration: '30 Mins', desc: 'Trimming beard structures followed up by dynamic luxury oil razor outlines.' },
+                    { name: 'Royal Hot Towel Shave', cat: 'shave', price: '30', duration: '40 Mins', desc: 'Traditional essential oil lather, straight-edge blade glide, and cooling massages.' },
+                    { name: 'Revitalizing Hydra Facial', cat: 'shave', price: '45', duration: '35 Mins', desc: 'Deep exfoliation masks designed to lift fatigue elements out of pores completely.' }
+                ],
+
+                galleryItems: [
+                    { title: 'The Crisp Fade Look', cat: 'hairstyles', tag: 'Hairstyle Lookbook', icon: 'fa-solid fa-user-tie', desc: 'Prism skin tapers matched with pompadour comb alignment.' },
+                    { title: 'Textured Crop Finish', cat: 'hairstyles', tag: 'Hairstyle Lookbook', icon: 'fa-solid fa-graduation-cap', desc: 'Modern casual fringe cuts matching unstructured hair definitions.' },
+                    { title: 'Beard Alignment Clean', cat: 'before-after', tag: 'Transformation Portfolio', icon: 'fa-solid fa-circle-nodes', desc: 'Reshaping dynamic rough textures down to clean executive jawlines.' },
+                    { title: 'Total Style Transformation', cat: 'before-after', tag: 'Transformation Portfolio', icon: 'fa-solid fa-wand-magic-sparkles', desc: 'Long unkempt hair revamped down to an immaculate classic contours design.' },
+                    { title: 'The Leather Stations', cat: 'environment', tag: 'Studio Sanctuary', icon: 'fa-solid fa-couch', desc: 'Ergonomic heavy-duty barber chairs engineered for pure therapeutic relaxation.' }
+                ],
+
+                initData() {
+                    // Extract initial seed values or mock configurations inside storage container pipeline
+                    const localRecords = localStorage.getItem('salon_appointments');
+                    if (localRecords) {
+                        this.appointments = JSON.parse(localRecords);
+                    } else {
+                        // Seed mock templates to build data visual density instantly
+                        this.appointments = [
+                            { id: 1690029302, name: 'Alexander Mercer', service: 'Executive Haircut', date: '2026-05-22', time: '10:30 AM', phone: '+1 (555) 302-9182', status: 'Pending' },
+                            { id: 1690029451, name: 'Marcus Vance', service: 'Royal Hot Towel Shave', date: '2026-05-23', time: '02:00 PM', phone: '+1 (555) 441-2093', status: 'Confirmed' }
+                        ];
+                        this.saveToStorage();
+                    }
+                },
+
+                filteredGalleryItems() {
+                    return this.galleryItems.filter(item => item.cat === this.galleryFilter);
+                },
+
+                submitAppointment() {
+                    const payload = {
+                        id: Date.now(),
+                        name: this.bookingForm.name,
+                        service: this.bookingForm.service,
+                        date: this.bookingForm.date,
+                        time: this.bookingForm.time,
+                        phone: this.bookingForm.phone,
+                        status: 'Pending'
+                    };
+
+                    this.appointments.push(payload);
+                    this.saveToStorage();
+
+                    alert(`Reservation Logged Successfully via LocalStorage!\n\nThank you, ${payload.name}. Your request is in our system.`);
+                    
+                    // Reset fields and redirect to check entry in admin panel
+                    this.bookingForm = { service: '', date: '', time: '', name: '', phone: '' };
+                    this.currentTab = 'admin';
+                },
+
+                updateStatus(id, newStatus) {
+                    const match = this.appointments.find(a => a.id === id);
+                    if (match) {
+                        match.status = newStatus;
+                        this.saveToStorage();
+                    }
+                },
+
+                deleteAppointment(id) {
+                    if(confirm("Permanently strip this scheduling item row?")) {
+                        this.appointments = this.appointments.filter(a => a.id !== id);
+                        this.saveToStorage();
+                    }
+                },
+
+                clearAllData() {
+                    if(confirm("Caution: This action completely formatting wipes your local browser storage registry rows! Proceed?")) {
+                        this.appointments = [];
+                        this.saveToStorage();
+                    }
+                },
+
+                calculateRevenue() {
+                    return this.appointments.reduce((acc, current) => {
+                        const targetService = this.services.find(s => s.name === current.service);
+                        const priceMetric = targetService ? parseInt(targetService.price) : 0;
+                        return acc + priceMetric;
+                    }, 0);
+                },
+
+                saveToStorage() {
+                    localStorage.setItem('salon_appointments', JSON.stringify(this.appointments));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
